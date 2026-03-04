@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- Main Content -->
+    <main class="content">
+      <div class="login-container">
+        <!-- Logo -->
+        <div class="login-logo">🌾</div>
+        
+        <!-- Title -->
+        <h1 class="login-title">Agro Link Rwanda</h1>
+        <p class="login-subtitle">Connect with farmers across Rwanda</p>
+
+        <!-- Login Form -->
+        <form class="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              class="form-input" 
+              placeholder="+250 7XX XXX XXX"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              class="form-input" 
+              placeholder="Enter your password"
+              required
+            >
+          </div>
+
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px;">
+              <input type="checkbox" id="remember" style="width: 18px; height: 18px;">
+              <span>Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            🔐 Login
+          </button>
+
+          <button type="button" class="btn btn-secondary" style="margin-top: 12px;" onclick="alert('Sign up feature coming soon!')">
+            ✨ Create Account
+          </button>
+
+          <div class="login-footer">
+            <a href="#" onclick="alert('Password reset coming soon!'); return false;">Forgot password?</a>
+          </div>
+        </form>
+
+        <!-- Social Login -->
+        <div style="margin-top: 32px; width: 100%; max-width: 340px;">
+          <div style="text-align: center; margin-bottom: 16px; color: #94a3b8; font-size: 14px;">
+            Or continue with
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-secondary" style="flex: 1; padding: 12px;" onclick="alert('Google login coming soon!')">
+              🔍 Google
+            </button>
+            <button class="btn btn-secondary" style="flex: 1; padding: 12px;" onclick="alert('Facebook login coming soon!')">
+              📘 Facebook
+            </button>
+          </div>
+        </div>
+
+        <!-- User Type Selection -->
+        <div style="margin-top: 32px; width: 100%; max-width: 340px;">
+          <div style="text-align: center; margin-bottom: 12px; color: #94a3b8; font-size: 14px;">
+            I am a
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-secondary" style="flex: 1; padding: 12px;" onclick="selectUserType('farmer')">
+              🌾 Farmer
+            </button>
+            <button class="btn btn-secondary" style="flex: 1; padding: 12px;" onclick="selectUserType('buyer')">
+              🛒 Buyer
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="login.html" class="nav-item active">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const phone = document.getElementById('phone').value;
+      const password = document.getElementById('password').value;
+      
+      if (phone && password) {
+        alert('✅ Login successful!\n\nWelcome to Agro Link Rwanda!');
+        
+        // Redirect to home page
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      }
+    }
+
+    function selectUserType(type) {
+      if (type === 'farmer') {
+        alert('🌾 Farmer mode selected!\n\nYou can now post products and manage your farm business.');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      } else {
+        alert('🛒 Buyer mode selected!\n\nBrowse fresh products from local farmers.');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>

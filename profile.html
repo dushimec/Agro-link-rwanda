@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <h1><span class="icon">👤</span> My Profile</h1>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="logout()">🚪</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Profile Header -->
+      <div class="card" style="text-align: center; margin-bottom: 16px;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: #e0e0e0; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+          👤
+        </div>
+        <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 4px;" id="profileName">John Doe</h2>
+        <p style="font-size: 13px; color: var(--text-secondary);" id="profilePhone">+250 788 123 456</p>
+        <button class="btn btn-secondary" style="margin-top: 16px; width: auto; padding: 8px 24px; height: auto;" onclick="editProfile()">Edit Profile</button>
+      </div>
+
+      <!-- Profile Information -->
+      <div class="card" style="margin-bottom: 16px;">
+        <h3 style="font-size: 13px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Personal Information</h3>
+        
+        <div class="info-row">
+          <span class="info-label">Full Name</span>
+          <span class="info-value" id="infoName">John Doe</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Phone</span>
+          <span class="info-value" id="infoPhone">+250 788 123 456</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value" id="infoEmail">john.doe@example.com</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Location</span>
+          <span class="info-value" id="infoLocation">Kigali, Rwanda</span>
+        </div>
+      </div>
+
+      <!-- Account Settings -->
+      <div class="card" style="margin-bottom: 16px;">
+        <h3 style="font-size: 13px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Account Settings</h3>
+        
+        <a href="orders.html" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); text-decoration: none; color: inherit;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 20px;">📦</span>
+            <span style="font-size: 14px;">My Orders</span>
+          </div>
+          <span style="font-size: 18px; color: var(--text-meta);">›</span>
+        </a>
+
+        <a href="cart.html" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); text-decoration: none; color: inherit;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 20px;">🛒</span>
+            <span style="font-size: 14px;">My Cart</span>
+          </div>
+          <span style="font-size: 18px; color: var(--text-meta);">›</span>
+        </a>
+
+        <a href="#" onclick="alert('Notifications settings coming soon!'); return false;" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); text-decoration: none; color: inherit;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 20px;">🔔</span>
+            <span style="font-size: 14px;">Notifications</span>
+          </div>
+          <span style="font-size: 18px; color: var(--text-meta);">›</span>
+        </a>
+
+        <a href="#" onclick="alert('Language settings coming soon!'); return false;" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); text-decoration: none; color: inherit;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 20px;">🌐</span>
+            <span style="font-size: 14px;">Language</span>
+          </div>
+          <span style="font-size: 18px; color: var(--text-meta);">›</span>
+        </a>
+
+        <a href="#" onclick="alert('Help & Support coming soon!'); return false;" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; text-decoration: none; color: inherit;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 20px;">❓</span>
+            <span style="font-size: 14px;">Help & Support</span>
+          </div>
+          <span style="font-size: 18px; color: var(--text-meta);">›</span>
+        </a>
+      </div>
+
+      <!-- Logout Button -->
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="orders.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="profile.html" class="nav-item active">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function loadProfile() {
+      const profile = JSON.parse(localStorage.getItem('profile') || '{"name":"John Doe","phone":"+250 788 123 456","email":"john.doe@example.com","location":"Kigali, Rwanda"}');
+      
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profilePhone').textContent = profile.phone;
+      document.getElementById('infoName').textContent = profile.name;
+      document.getElementById('infoPhone').textContent = profile.phone;
+      document.getElementById('infoEmail').textContent = profile.email;
+      document.getElementById('infoLocation').textContent = profile.location;
+    }
+
+    function editProfile() {
+      const profile = JSON.parse(localStorage.getItem('profile') || '{"name":"John Doe","phone":"+250 788 123 456","email":"john.doe@example.com","location":"Kigali, Rwanda"}');
+      
+      const name = prompt('Enter your full name:', profile.name);
+      if (name) profile.name = name;
+      
+      const phone = prompt('Enter your phone number:', profile.phone);
+      if (phone) profile.phone = phone;
+      
+      const email = prompt('Enter your email:', profile.email);
+      if (email) profile.email = email;
+      
+      const location = prompt('Enter your location:', profile.location);
+      if (location) profile.location = location;
+      
+      localStorage.setItem('profile', JSON.stringify(profile));
+      loadProfile();
+      alert('✅ Profile updated successfully!');
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.clear();
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Load profile on page load
+    loadProfile();
+  </script>
+</body>
+</html>

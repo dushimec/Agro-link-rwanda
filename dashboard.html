@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <h1><span class="icon">📊</span> My Dashboard</h1>
+      <div class="header-actions">
+        <button class="icon-btn">🔔</button>
+        <button class="icon-btn">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Stats Overview -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Active Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">48</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2.4M</div>
+          <div class="stat-label">Revenue</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card" style="margin-bottom: 16px;">
+        <h3 style="font-size: 13px; margin-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Quick Actions</h3>
+        <div style="display: flex; gap: 8px;">
+          <a href="post-product.html" class="btn btn-primary" style="flex: 1;">
+            ➕ New Product
+          </a>
+          <button class="btn btn-secondary" style="flex: 1;" onclick="alert('View analytics coming soon!')">
+            📈 Analytics
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <h3 style="font-size: 13px; margin-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Recent Orders</h3>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+          <div>
+            <h4 style="font-size: 14px; margin-bottom: 4px; font-weight: 600;">Order #1247</h4>
+            <p style="font-size: 12px; color: var(--text-secondary);">Fresh Maize - 100kg</p>
+          </div>
+          <span style="background: #000; color: white; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600;">Completed</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 16px; font-weight: 700;">500,000 RWF</span>
+          <span style="font-size: 11px; color: var(--text-meta);">March 2, 2026</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+          <div>
+            <h4 style="font-size: 14px; margin-bottom: 4px; font-weight: 600;">Order #1246</h4>
+            <p style="font-size: 12px; color: var(--text-secondary);">Organic Potatoes - 50kg</p>
+          </div>
+          <span style="background: #f59e0b; color: white; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600;">Pending</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 16px; font-weight: 700;">175,000 RWF</span>
+          <span style="font-size: 11px; color: var(--text-meta);">March 3, 2026</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+          <div>
+            <h4 style="font-size: 14px; margin-bottom: 4px; font-weight: 600;">Order #1245</h4>
+            <p style="font-size: 12px; color: var(--text-secondary);">Fresh Tomatoes - 30kg</p>
+          </div>
+          <span style="background: #3b82f6; color: white; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600;">Processing</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 16px; font-weight: 700;">60,000 RWF</span>
+          <span style="font-size: 11px; color: var(--text-meta);">March 3, 2026</span>
+        </div>
+      </div>
+
+      <!-- My Products -->
+      <h3 style="font-size: 13px; margin: 24px 0 12px 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">My Products</h3>
+
+      <div class="product-card" onclick="alert('Edit product coming soon!')">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop" alt="Fresh Maize">
+        </div>
+        <div class="product-info">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div style="flex: 1;">
+              <h3 class="product-title">Fresh Maize</h3>
+              <div class="product-meta">
+                <span class="product-price">5,000 RWF</span>
+                <span class="product-location">📍 Kigali</span>
+              </div>
+            </div>
+            <button class="icon-btn" style="font-size: 18px;">✏️</button>
+          </div>
+          <div style="margin-top: 8px; display: flex; gap: 8px;">
+            <span style="background: var(--bg-gray); padding: 4px 8px; border-radius: 6px; font-size: 10px; color: var(--text-secondary);">👁️ 234 views</span>
+            <span style="background: var(--bg-gray); padding: 4px 8px; border-radius: 6px; font-size: 10px; color: var(--text-secondary);">💬 12 inquiries</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="alert('Edit product coming soon!')">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop" alt="Organic Potatoes">
+        </div>
+        <div class="product-info">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div style="flex: 1;">
+              <h3 class="product-title">Organic Potatoes</h3>
+              <div class="product-meta">
+                <span class="product-price">3,500 RWF</span>
+                <span class="product-location">📍 Kigali</span>
+              </div>
+            </div>
+            <button class="icon-btn" style="font-size: 18px;">✏️</button>
+          </div>
+          <div style="margin-top: 8px; display: flex; gap: 8px;">
+            <span style="background: var(--bg-gray); padding: 4px 8px; border-radius: 6px; font-size: 10px; color: var(--text-secondary);">👁️ 189 views</span>
+            <span style="background: var(--bg-gray); padding: 4px 8px; border-radius: 6px; font-size: 10px; color: var(--text-secondary);">💬 8 inquiries</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="alert('Edit product coming soon!')">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop" alt="Fresh Tomatoes">
+        </div>
+        <div class="product-info">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div style="flex: 1;">
+              <h3 class="product-title">Fresh Tomatoes</h3>
+              <div class="product-meta">
+                <span class="product-price">2,000 RWF</span>
+                <span class="product-location">📍 Kigali</span>
+              </div>
+            </div>
+            <button class="icon-btn" style="font-size: 18px;">✏️</button>
+          </div>
+          <div style="margin-top: 8px; display: flex; gap: 8px;">
+            <span style="background: var(--bg-gray); padding: 4px 8px; border-radius: 6px; font-size: 10px; color: var(--text-secondary);">👁️ 156 views</span>
+            <span style="background: var(--bg-gray); padding: 4px 8px; border-radius: 6px; font-size: 10px; color: var(--text-secondary);">💬 5 inquiries</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <a href="index.html" class="icon-btn" style="font-size: 24px;">←</a>
+      <h1 style="font-size: 18px;">Product Details</h1>
+      <button class="icon-btn">❤️</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content" style="padding-bottom: 130px;">
+      <div class="card">
+        <!-- Product Image -->
+        <div class="product-detail-image">
+          <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600&h=400&fit=crop" alt="Fresh Maize">
+        </div>
+
+        <!-- Product Title & Price -->
+        <h2 class="product-title" style="font-size: 18px; margin-bottom: 8px;">Fresh Maize</h2>
+        <div style="margin-bottom: 16px;">
+          <span class="product-price" style="font-size: 24px;">5,000 RWF</span>
+          <span class="badge" style="margin-left: 8px;">In Stock</span>
+        </div>
+
+        <!-- Seller Info -->
+        <div class="seller-info">
+          <div class="seller-avatar">👤</div>
+          <div class="seller-details">
+            <div class="seller-name">Jean Mukasa</div>
+            <div class="seller-rating">⭐ 4.8 (127 reviews)</div>
+          </div>
+          <a href="chat.html" class="icon-btn" style="font-size: 20px;">💬</a>
+        </div>
+
+        <!-- Product Description -->
+        <div class="detail-section">
+          <h3>Description</h3>
+          <p>Fresh organic maize harvested this week from our farm in Kigali. High quality, non-GMO seeds. Perfect for making flour or cooking. Available in bulk quantities.</p>
+        </div>
+
+        <!-- Product Details -->
+        <div class="detail-section">
+          <h3>Details</h3>
+          <div class="info-row">
+            <span class="info-label">Quantity</span>
+            <span class="info-value">50 kg per bag</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Harvest Date</span>
+            <span class="info-value">March 1, 2026</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Organic</span>
+            <span class="info-value">Yes</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Delivery</span>
+            <span class="info-value">Available</span>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="detail-section">
+          <h3>Location</h3>
+          <p>📍 Kigali, Gasabo District<br>Available for pickup or delivery within Kigali</p>
+        </div>
+      </div>
+
+      <!-- Similar Products -->
+      <h3 style="margin: 24px 0 16px 0; font-size: 14px; font-weight: 600;">Similar Products</h3>
+      
+      <a href="product.html" class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop" alt="Wheat Grain">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Wheat Grain</h3>
+          <div class="product-meta">
+            <span class="product-price">6,000 RWF</span>
+            <span class="product-location">📍 Kigali</span>
+          </div>
+          <p class="product-seller">David Mugisha</p>
+        </div>
+      </a>
+
+      <a href="product.html" class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop" alt="Sweet Corn">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Sweet Corn</h3>
+          <div class="product-meta">
+            <span class="product-price">4,500 RWF</span>
+            <span class="product-location">📍 Musanze</span>
+          </div>
+          <p class="product-seller">Sarah Uwera</p>
+        </div>
+      </a>
+    </main>
+
+    <!-- Fixed Action Bar -->
+    <div class="fixed-action-bar">
+      <a href="chat.html" class="btn btn-secondary" style="flex: 1;">Chat</a>
+      <button class="btn btn-primary" style="flex: 2;" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <script>
+      function addToCart() {
+        const product = {
+          id: 1,
+          name: 'Fresh Maize',
+          price: 5000,
+          seller: 'Jean Mukasa',
+          image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop',
+          quantity: 1
+        };
+        
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const existingIndex = cart.findIndex(item => item.id === product.id);
+        
+        if (existingIndex >= 0) {
+          cart[existingIndex].quantity += 1;
+        } else {
+          cart.push(product);
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert('✅ Product added to cart!');
+      }
+    </script>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

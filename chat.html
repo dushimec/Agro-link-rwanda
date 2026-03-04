@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <a href="product.html" class="icon-btn" style="font-size: 24px;">←</a>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="seller-avatar" style="width: 36px; height: 36px; font-size: 18px;">👤</div>
+        <div>
+          <h1 style="font-size: 16px; margin: 0;">Jean Mukasa</h1>
+          <p style="font-size: 12px; color: #94a3b8; margin: 0;">Online</p>
+        </div>
+      </div>
+      <button class="icon-btn">⋮</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="chat-messages">
+        <!-- Received Message -->
+        <div class="message">
+          <div class="message-bubble">
+            <p>Hello! Thank you for your interest in my fresh maize. How can I help you?</p>
+            <div class="message-time">10:30 AM</div>
+          </div>
+        </div>
+
+        <!-- Sent Message -->
+        <div class="message sent">
+          <div class="message-bubble">
+            <p>Hi! I'm interested in buying 100kg. Do you offer delivery to Kigali?</p>
+            <div class="message-time">10:32 AM</div>
+          </div>
+        </div>
+
+        <!-- Received Message -->
+        <div class="message">
+          <div class="message-bubble">
+            <p>Yes, I do offer delivery within Kigali. For 100kg, the delivery fee would be 2,000 RWF.</p>
+            <div class="message-time">10:33 AM</div>
+          </div>
+        </div>
+
+        <!-- Sent Message -->
+        <div class="message sent">
+          <div class="message-bubble">
+            <p>That sounds good! When can you deliver?</p>
+            <div class="message-time">10:35 AM</div>
+          </div>
+        </div>
+
+        <!-- Received Message -->
+        <div class="message">
+          <div class="message-bubble">
+            <p>I can deliver tomorrow morning between 8-10 AM. Would that work for you?</p>
+            <div class="message-time">10:36 AM</div>
+          </div>
+        </div>
+
+        <!-- Sent Message -->
+        <div class="message sent">
+          <div class="message-bubble">
+            <p>Perfect! Please confirm the total price.</p>
+            <div class="message-time">10:38 AM</div>
+          </div>
+        </div>
+
+        <!-- Received Message -->
+        <div class="message">
+          <div class="message-bubble">
+            <p>Total: 100kg × 5,000 RWF = 500,000 RWF + 2,000 RWF delivery = 502,000 RWF</p>
+            <div class="message-time">10:39 AM</div>
+          </div>
+        </div>
+      </div>
+
+
+    </main>
+
+    <!-- Chat Input -->
+    <div class="chat-input-container">
+      <button class="icon-btn" style="font-size: 20px;">📎</button>
+      <input type="text" class="chat-input" placeholder="Type a message..." id="messageInput">
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const message = input.value.trim();
+      
+      if (message) {
+        const messagesContainer = document.querySelector('.chat-messages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message sent';
+        
+        const now = new Date();
+        const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        
+        messageDiv.innerHTML = `
+          <div class="message-bubble">
+            <p>${message}</p>
+            <div class="message-time">${time}</div>
+          </div>
+        `;
+        
+        messagesContainer.appendChild(messageDiv);
+        input.value = '';
+        
+        // Scroll to bottom
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+    }
+
+    // Send message on Enter key
+    document.getElementById('messageInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

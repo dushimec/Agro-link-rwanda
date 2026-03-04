@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Link Rwanda - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <h1><span class="icon">🌾</span> Agro Link Rwanda</h1>
+      <div class="header-actions">
+        <button class="icon-btn">🔔</button>
+        <a href="cart.html" class="icon-btn">🛒</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products...">
+      </div>
+
+      <!-- Category Chips -->
+      <div class="category-chips">
+        <div class="chip active" onclick="filterCategory('all')">All</div>
+        <div class="chip" onclick="filterCategory('grains')">Grains</div>
+        <div class="chip" onclick="filterCategory('vegetables')">Vegetables</div>
+        <div class="chip" onclick="filterCategory('fruits')">Fruits</div>
+        <div class="chip" onclick="filterCategory('dairy')">Dairy</div>
+        <div class="chip" onclick="filterCategory('livestock')">Livestock</div>
+      </div>
+
+      <!-- Product Feed -->
+      <div class="product-list" id="productList">
+        <a href="product.html?id=1" class="product-card" data-category="grains">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop" alt="Fresh Maize">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Fresh Maize</h3>
+            <div class="product-meta">
+              <span class="product-price">5,000 RWF</span>
+              <span class="product-location">📍 Kigali</span>
+            </div>
+            <p class="product-seller">Jean Mukasa</p>
+          </div>
+        </a>
+
+        <a href="product.html?id=2" class="product-card" data-category="vegetables">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop" alt="Organic Potatoes">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Organic Potatoes</h3>
+            <div class="product-meta">
+              <span class="product-price">3,500 RWF</span>
+              <span class="product-location">📍 Musanze</span>
+            </div>
+            <p class="product-seller">Marie Uwase</p>
+          </div>
+        </a>
+
+        <a href="product.html?id=3" class="product-card" data-category="vegetables">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop" alt="Fresh Tomatoes">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Fresh Tomatoes</h3>
+            <div class="product-meta">
+              <span class="product-price">2,000 RWF</span>
+              <span class="product-location">📍 Huye</span>
+            </div>
+            <p class="product-seller">Paul Nkunda</p>
+          </div>
+        </a>
+
+        <a href="product.html?id=4" class="product-card" data-category="vegetables">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=300&fit=crop" alt="Garden Carrots">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Garden Carrots</h3>
+            <div class="product-meta">
+              <span class="product-price">1,800 RWF</span>
+              <span class="product-location">📍 Rubavu</span>
+            </div>
+            <p class="product-seller">Grace Umutoni</p>
+          </div>
+        </a>
+
+        <a href="product.html?id=5" class="product-card" data-category="fruits">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400&h=300&fit=crop" alt="Banana Bunch">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Banana Bunch</h3>
+            <div class="product-meta">
+              <span class="product-price">4,500 RWF</span>
+              <span class="product-location">📍 Karongi</span>
+            </div>
+            <p class="product-seller">Eric Habimana</p>
+          </div>
+        </a>
+
+        <a href="product.html?id=6" class="product-card" data-category="vegetables">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&h=300&fit=crop" alt="Fresh Cabbage">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Fresh Cabbage</h3>
+            <div class="product-meta">
+              <span class="product-price">1,500 RWF</span>
+              <span class="product-location">📍 Nyagatare</span>
+            </div>
+            <p class="product-seller">Alice Mukamana</p>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <script>
+      // Category filtering
+      function filterCategory(category) {
+        const chips = document.querySelectorAll('.chip');
+        const products = document.querySelectorAll('.product-card');
+        
+        // Update active chip
+        chips.forEach(chip => chip.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        // Filter products
+        products.forEach(product => {
+          if (category === 'all' || product.dataset.category === category) {
+            product.style.display = 'block';
+          } else {
+            product.style.display = 'none';
+          }
+        });
+      }
+    </script>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

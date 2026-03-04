@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Product - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <a href="index.html" class="icon-btn" style="font-size: 24px;">←</a>
+      <h1 style="font-size: 18px;">Post New Product</h1>
+      <button class="icon-btn">💾</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <form id="productForm" onsubmit="handleSubmit(event)">
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">Product Image</label>
+          <label for="imageUpload" class="image-upload">
+            <input type="file" id="imageUpload" accept="image/*">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Tap to upload photo</div>
+          </label>
+        </div>
+
+        <!-- Product Name -->
+        <div class="form-group">
+          <label class="form-label" for="productName">Product Name *</label>
+          <input 
+            type="text" 
+            id="productName" 
+            class="form-input" 
+            placeholder="e.g., Fresh Maize"
+            required
+          >
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label" for="category">Category *</label>
+          <select id="category" class="form-select" required>
+            <option value="">Select category</option>
+            <option value="grains">Grains & Cereals</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="fruits">Fruits</option>
+            <option value="tubers">Tubers & Roots</option>
+            <option value="legumes">Legumes</option>
+            <option value="dairy">Dairy Products</option>
+            <option value="livestock">Livestock</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Price -->
+        <div class="form-group">
+          <label class="form-label" for="price">Price (RWF) *</label>
+          <input 
+            type="number" 
+            id="price" 
+            class="form-input" 
+            placeholder="e.g., 5000"
+            min="0"
+            required
+          >
+        </div>
+
+        <!-- Quantity -->
+        <div class="form-group">
+          <label class="form-label" for="quantity">Quantity Available *</label>
+          <input 
+            type="text" 
+            id="quantity" 
+            class="form-input" 
+            placeholder="e.g., 50 kg"
+            required
+          >
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label class="form-label" for="location">Location *</label>
+          <select id="location" class="form-select" required>
+            <option value="">Select location</option>
+            <option value="kigali">Kigali</option>
+            <option value="musanze">Musanze</option>
+            <option value="huye">Huye</option>
+            <option value="rubavu">Rubavu</option>
+            <option value="karongi">Karongi</option>
+            <option value="nyagatare">Nyagatare</option>
+            <option value="muhanga">Muhanga</option>
+            <option value="rwamagana">Rwamagana</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label" for="description">Description *</label>
+          <textarea 
+            id="description" 
+            class="form-textarea" 
+            placeholder="Describe your product, quality, harvest date, etc."
+            required
+          ></textarea>
+        </div>
+
+        <!-- Delivery Option -->
+        <div class="form-group">
+          <label class="form-label">Delivery Options</label>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="pickup" style="width: 20px; height: 20px;">
+              <span>Available for pickup</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="delivery" style="width: 20px; height: 20px;">
+              <span>Delivery available</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Organic Certification -->
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="organic" style="width: 20px; height: 20px;">
+            <span class="form-label" style="margin: 0;">Organic certified</span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+          ✅ Post Product
+        </button>
+
+        <button type="button" class="btn btn-secondary" style="margin-top: 12px;" onclick="window.location.href='index.html'">
+          ❌ Cancel
+        </button>
+      </form>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item active">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      
+      const productName = document.getElementById('productName').value;
+      const price = document.getElementById('price').value;
+      
+      alert(`✅ Product "${productName}" posted successfully!\n\nPrice: ${price} RWF\n\nYour product is now live on Agro Link Rwanda.`);
+      
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1000);
+    }
+
+    // Image upload preview
+    document.getElementById('imageUpload').addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) {
+        const uploadArea = document.querySelector('.image-upload');
+        uploadArea.style.borderColor = 'var(--primary-green)';
+        uploadArea.querySelector('.upload-text').textContent = '✅ Image selected';
+      }
+    });
+  </script>
+</body>
+</html>

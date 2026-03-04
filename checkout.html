@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Agro Link Rwanda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- App Header -->
+    <header class="app-header">
+      <a href="cart.html" class="icon-btn" style="font-size: 24px;">←</a>
+      <h1 style="font-size: 18px;">Checkout</h1>
+      <div></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <form id="checkoutForm" onsubmit="processPayment(event)">
+        <!-- Delivery Information -->
+        <div class="card" style="margin-bottom: 16px;">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Delivery Information</h3>
+          
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name *</label>
+            <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number *</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+250 7XX XXX XXX" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="address">Delivery Address *</label>
+            <textarea id="address" class="form-textarea" placeholder="Enter your delivery address" required style="min-height: 80px;"></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="location">District *</label>
+            <select id="location" class="form-select" required>
+              <option value="">Select district</option>
+              <option value="kigali">Kigali</option>
+              <option value="musanze">Musanze</option>
+              <option value="huye">Huye</option>
+              <option value="rubavu">Rubavu</option>
+              <option value="karongi">Karongi</option>
+              <option value="nyagatare">Nyagatare</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="card" style="margin-bottom: 16px;">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Payment Method</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <label style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer;">
+              <input type="radio" name="payment" value="mtn" checked style="width: 20px; height: 20px;">
+              <div style="flex: 1;">
+                <div style="font-weight: 600; font-size: 14px;">MTN Mobile Money</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Pay with MTN MoMo</div>
+              </div>
+              <span style="font-size: 24px;">📱</span>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer;">
+              <input type="radio" name="payment" value="airtel" style="width: 20px; height: 20px;">
+              <div style="flex: 1;">
+                <div style="font-weight: 600; font-size: 14px;">Airtel Money</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Pay with Airtel Money</div>
+              </div>
+              <span style="font-size: 24px;">📱</span>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer;">
+              <input type="radio" name="payment" value="cod" style="width: 20px; height: 20px;">
+              <div style="flex: 1;">
+                <div style="font-weight: 600; font-size: 14px;">Cash on Delivery</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Pay when you receive</div>
+              </div>
+              <span style="font-size: 24px;">💵</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="card" style="margin-bottom: 16px;">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Order Summary</h3>
+          <div class="info-row">
+            <span class="info-label">Subtotal</span>
+            <span class="info-value" id="subtotal">0 RWF</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Delivery Fee</span>
+            <span class="info-value">2,000 RWF</span>
+          </div>
+          <div class="info-row" style="border-top: 2px solid var(--border-color); padding-top: 12px; margin-top: 12px;">
+            <span class="info-label" style="font-weight: 700;">Total</span>
+            <span class="info-value" style="font-weight: 700; font-size: 18px;" id="total">0 RWF</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Complete Order</button>
+      </form>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="post-product.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Post</span>
+      </a>
+      <a href="orders.html" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Orders</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // Load order summary
+    function loadSummary() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      let subtotal = 0;
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+      });
+      const total = subtotal + 2000;
+      document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' RWF';
+      document.getElementById('total').textContent = total.toLocaleString() + ' RWF';
+    }
+
+    function processPayment(event) {
+      event.preventDefault();
+      
+      const fullName = document.getElementById('fullName').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const location = document.getElementById('location').value;
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      
+      // Create order
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const order = {
+        id: Date.now(),
+        date: new Date().toISOString(),
+        items: cart,
+        customer: { fullName, phone, address, location },
+        payment: payment,
+        status: 'pending',
+        total: parseInt(document.getElementById('total').textContent.replace(/[^0-9]/g, ''))
+      };
+      
+      // Save order
+      let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      orders.unshift(order);
+      localStorage.setItem('orders', JSON.stringify(orders));
+      
+      // Clear cart
+      localStorage.removeItem('cart');
+      
+      // Show success message
+      alert('✅ Order placed successfully!\n\nOrder ID: #' + order.id + '\n\nYou will receive a confirmation call shortly.');
+      
+      // Redirect to orders page
+      window.location.href = 'orders.html';
+    }
+
+    // Load summary on page load
+    loadSummary();
+  </script>
+</body>
+</html>
